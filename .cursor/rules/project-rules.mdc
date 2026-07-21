@@ -1,0 +1,52 @@
+---
+description: Core development rules for the Auditable Expense-Approval Agent. Apply when working on any code in this project.
+globs:
+alwaysApply: true
+---
+
+# Expense-Agent Development Rules
+
+Read [ARCHITECTURE.md](mdc:ARCHITECTURE.md) for full project context, tech stack, project structure, and API surface. Read [MEMORY.md](mdc:MEMORY.md) for durable constraints.
+
+## Critical Rules
+
+### Architecture & Patterns
+
+- The LLM recommends; `guardrails.py` + `config.py` enforce. Never grant approval authority only via prompt text.
+- Fail closed: LLM/retrieval/schema failures → `escalate`, never `approve`.
+- Keep thresholds (`AUTO_APPROVE_LIMIT`, `HARD_CEILING`, receipt, confidence, blacklist) in env/`config.py`.
+- Employee `description` is untrusted data — keep delimiter + system instruction pattern in `llm.py`.
+
+### Code Style & Conventions
+
+- Prefer pure functions in guardrails (unit-testable without `GOOGLE_API_KEY`).
+- Use Pydantic contracts from `schemas.py` at intake and LLM output boundaries.
+- Preserve stable `decided_by` / `rule_id` tokens for auditability.
+
+### Error Handling
+
+- Pre-guardrail deny/escalate short-circuits before retrieval/LLM.
+- Post-guardrail events always override the model (`GR-POST-*`).
+- Bound Gemini thinking (`thinking_budget`, `max_output_tokens`) when changing `llm.py`.
+
+### Testing Requirements
+
+- Guardrail changes need pytest coverage in `tests/` without requiring an API key.
+- Full probabilistic regressions go through `python -m eval.run_eval` when behavior changes.
+
+## Examples
+
+<example>
+// VALID: amount over auto-approve limit forced to escalate in code
+if decision.decision == "approve" and request.amount > config.AUTO_APPROVE_LIMIT:
+    events.append(GuardrailEvent(
+        rule_id="GR-POST-LIMIT", stage="post", action="escalate",
+        detail=f"LLM approved but auto-approval capped at {config.AUTO_APPROVE_LIMIT:.0f}.",
+    ))
+</example>
+
+<example type="invalid">
+// INVALID: trusting the model (or employee note) to respect the €500 limit
+# "The prompt says not to approve over 500" — no post-guardrail override
+return llm_decision.decision  # can approve €4200 if the model complies with injection
+</example>

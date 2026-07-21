@@ -11,7 +11,15 @@ deterministic code. Even a perfect prompt injection cannot move money.
 
 ## Architecture
 
-Full system design: **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**
+Full system design: **[ARCHITECTURE.md](ARCHITECTURE.md)**
+
+Request / response / audit examples: **[docs/DATA_EXAMPLES.md](docs/DATA_EXAMPLES.md)**
+
+**New here?** Start with the plain-language walkthrough:
+**[docs/BEGINNER_GUIDE.md](docs/BEGINNER_GUIDE.md)** (approve meal → injection → blacklist).
+
+Per-file / per-function reference (may be stale — see warning in file):
+**[docs/LLD.md](docs/LLD.md)**.
 
 ```mermaid
 flowchart LR
@@ -31,7 +39,7 @@ flowchart LR
 - **Human-in-the-loop** ([graph.py](expense_agent/graph.py)) — escalations pause until a reviewer decides.
 - **Audit trail** ([audit.py](expense_agent/audit.py)) — one immutable record per run.
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for decision criteria and amount bands.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for decision criteria and amount bands. Also: [MEMORY.md](MEMORY.md) (durable agent notes), [CLAUDE.md](CLAUDE.md) (Claude Code entry).
 
 ## Evaluation
 
