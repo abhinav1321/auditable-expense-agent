@@ -3,8 +3,8 @@
 This document explains the **Auditable Expense-Approval Agent** in plain language.
 You do not need to know LangGraph or LLMs deeply to follow it.
 
-- Full design (advanced): [ARCHITECTURE.md](../ARCHITECTURE.md)
-- Per-file LLD (may be stale): [LLD.md](LLD.md)
+- Full design / **HLD**: [ARCHITECTURE.md](../ARCHITECTURE.md)
+- **LLD** (signatures, algorithms, state — may be stale): [LLD.md](LLD.md)
 - Copy-paste JSON: [DATA_EXAMPLES.md](DATA_EXAMPLES.md)
 - Run the live demo: `python -m scripts.demo`
 

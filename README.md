@@ -18,8 +18,8 @@ Request / response / audit examples: **[docs/DATA_EXAMPLES.md](docs/DATA_EXAMPLE
 **New here?** Start with the plain-language walkthrough:
 **[docs/BEGINNER_GUIDE.md](docs/BEGINNER_GUIDE.md)** (approve meal → injection → blacklist).
 
-Per-file / per-function reference (may be stale — see warning in file):
-**[docs/LLD.md](docs/LLD.md)**.
+Per-file / function-level design (**LLD**, may be stale — see warning in file):
+**[docs/LLD.md](docs/LLD.md)**. System overview is **HLD**: [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ```mermaid
 flowchart LR
